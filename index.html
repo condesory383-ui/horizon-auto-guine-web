@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Auto Guinée - Marketplace</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase libs -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+</head>
+<body>
+
+<header>
+  <div class="logo">H.A.G</div>
+  <nav>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">Catalogue</a></li>
+      <li><a href="#" id="openCart">Panier</a></li>
+      <li><a href="#" id="openProfile">Profil</a></li>
+      <li><a href="https://wa.me/224XXXXXXXX">WhatsApp</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero / Video -->
+<section class="hero">
+  <video autoplay muted loop class="bg-video">
+    <source src="video-voitures.mp4" type="video/mp4">
+  </video>
+  <div class="hero-text">
+    <h1>Bienvenue sur Horizon Auto Guinée</h1>
+    <input type="text" id="search" placeholder="Rechercher une voiture...">
+  </div>
+</section>
+
+<!-- Catalogue -->
+<section class="catalogue" id="catalogue"></section>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeCart">&times;</span>
+    <h2>Mon Panier</h2>
+    <div id="cartItems"></div>
+    <h3>Total: <span id="cartTotal">0</span> GNF</h3>
+    <button id="payBtn">Payer avec Orange Money</button>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeAuth">&times;</span>
+
+    <!-- Login -->
+    <div id="loginFormDiv">
+      <h2>Connexion</h2>
+      <form id="loginForm">
+        <input type="email" id="loginUser" placeholder="Email" required>
+        <input type="password" id="loginPass" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p>Pas de compte ? <span id="showSignup">Inscrivez-vous</span></p>
+    </div>
+
+    <!-- Signup -->
+    <div id="signupFormDiv" style="display:none;">
+      <h2>Inscription</h2>
+      <form id="signupForm">
+        <input type="text" id="signupFirst" placeholder="Prénom" required>
+        <input type="text" id="signupLast" placeholder="Nom" required>
+        <input type="date" id="signupDOB" required>
+        <input type="email" id="signupInput" placeholder="Email" required>
+        <input type="password" id="signupPass" placeholder="Mot de passe (7+ caractères)" required>
+        <input type="tel" id="signupPhone" placeholder="Téléphone (+224...)">
+        <div id="recaptcha-container"></div>
+        <button type="submit">S'inscrire</button>
+      </form>
+      <p>Déjà un compte ? <span id="showLogin">Connectez-vous</span></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeProfile">&times;</span>
+    <h2>Profil</h2>
+    <p id="profileName"></p>
+    <p id="profileEmail"></p>
+    <h3>Historique des commandes</h3>
+    <div id="historyOrders"></div>
+    <button id="logoutBtn">Déconnexion</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
